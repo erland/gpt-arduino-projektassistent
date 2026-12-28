@@ -37,36 +37,43 @@ jobs:
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Validate GPT Builder 1.5 canonical contract
-        run: python3 scripts/validate_gpt_builder_1_5_contract.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      - name: Validate Claude and OpenCode compatibility
-        run: python3 scripts/validate_claude_opencode_compatibility.py
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-build.txt
 
-      - name: Validate OpenAI Plugin compatibility
-        run: python3 scripts/validate_openai_plugin_compatibility.py
-
-      - name: Validate runtime distribution registry
-        run: python3 scripts/validate_runtime_distribution_registry.py
-
-      - name: Final GPT Builder 1.5 migration gate
-        run: python3 scripts/validate_gpt_builder_1_5_migration.py
+      - name: Lint canonical project
+        run: python scripts/lint_gpt_project.py --project-root .
 
       - name: Build distributions
-        run: python3 scripts/build_distributions.py --version "${{ steps.version.outputs.version }}"
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: python scripts/build_distributions.py --project-root . --version "$VERSION"
 
       - name: Validate distributions
-        run: python3 scripts/validate_distributions.py --version "${{ steps.version.outputs.version }}"
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          python scripts/validate_distributions.py --project-root .
+          python scripts/validate_generated_delivery.py --project-root . --require-current-targets --dist-dir dist --project-zip "dist/arduino-projektassistent-project-$VERSION.zip" --version "$VERSION"
+          python scripts/validate_arduino_regression.py --project-root . --version "$VERSION"
 
       - name: Upload Actions artifacts
         uses: actions/upload-artifact@v4
         with:
           name: arduino-projektassistent-distributions-v${{ steps.version.outputs.version }}
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+            dist/DELIVERY-MANIFEST.json
           retention-days: 14
 
       - name: Attach ZIP files to GitHub Release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.zip --clobber
+        run: |
+          python -c "import yaml; s=yaml.safe_load(open('project-status.yaml')); assert s['release_ready'] is True and s['host_acceptance']=='passed', 'Host acceptance pending; release is not approved'"
+          gh release upload "${{ github.event.release.tag_name }}" dist/*.zip dist/SHA256SUMS.txt dist/DELIVERY-MANIFEST.json --clobber
