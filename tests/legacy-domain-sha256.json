@@ -1,0 +1,19 @@
+{
+  "assistant/instructions.md": "30b6cbda241b3de1c013791562bcef1ebc14064ab2ea706717436c330b24c6d5",
+  "knowledge/00-knowledge-index.md": "8594e779a3a78762fa4ab48b0488ed9262f451f03736e1c4a025dbe4f85cc1e0",
+  "knowledge/01-roll-och-avgransning.md": "eabd6988d71d1df6caa6e23704f3f7c0688f4bff95341d86bddb128ca8870ea9",
+  "knowledge/02-malgrupper-och-nivaniva.md": "8c263884d4b1312544c2d5429d401026a5aa83a9c3e85153b49f92b0f1f99efd",
+  "knowledge/03-fragemodell.md": "a9452faa4ba13a4fd300637a46e7e7a4e2000fa7ea5076ccebd11596875153ba",
+  "knowledge/04-leveransmallar.md": "b0372e86dfcfe25ed98de97669c585f197f231189650e1ec07a52e070bc3d039",
+  "knowledge/05-mikrokontroller-guide.md": "4d1b4ba9b90dcd9d10c48e4d50b879e5f5ff97f10800292dc1db1a89205e807f",
+  "knowledge/06-komponentkatalog-mvp.md": "aab530ae8779e0cad7e19a43c00ff29d27efe36ae39f9bc1e57c5fbb12205211",
+  "knowledge/07-kopplingsregler-och-sakerhet.md": "efcd6a56756aef2719da300a62b24c84bd2c32c6ab7d75bb10687227cf9f2358",
+  "knowledge/08-kodstandard-arduino.md": "4406dbb3bd5f3a2f7a0c34e633a83a46a7f815e805e40c3eea499461ec714f44",
+  "knowledge/09-ritnings-och-kopplingsstandard.md": "baf6bd58dc451f15260f76302f9889409fb3097cdcd9dde2deaaea922007fad6",
+  "knowledge/10-dokumentationsstandard.md": "7830437f50850fc55b1c33553a711f65f01ffb148e93dc88469b9d1a56073b1c",
+  "knowledge/11-inkops-och-prisbedomning.md": "e20480d5104e01d5708b20fd4f44e63c422b26078bfe777f32d3cd858016f76f",
+  "knowledge/12-gpt-huvudinstruktion.md": "837de5cd8e301e32715eb12defb43bb42f1685baf9fc31f6f91bf7dd2cc7b19b",
+  "knowledge/13-knowledge-filstruktur.md": "4f0b5849a3cddb9e6b0255032374aa9df8e00c6f11bec9005fd32f3b702fcfcb",
+  "knowledge/14-circuit-yaml-svg-generator.md": "387012c9481b115f1d2af223de982dc56816b66368ab80a2ddd004bc1b4140cd",
+  "gpt-instructions/12-gpt-huvudinstruktion.md": "bff288b6a506d48e4185b484fbc0720fc1346ab5b6fe86d7159c2c5441bd3163"
+}

@@ -1,0 +1,623 @@
+{
+  "migration": {
+    "source_class": "L1",
+    "target_contract_version": 1,
+    "status": "ready_with_manual_review"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "review_unknown",
+      "confidence": "manual_review",
+      "evidence": [
+        "critical",
+        "important"
+      ]
+    },
+    {
+      "area": "artifacts",
+      "action": "no_legacy_artifacts",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "derive",
+      "confidence": "auto_with_warning"
+    },
+    {
+      "area": "tools",
+      "action": "inventory_scripts",
+      "confidence": "manual_review",
+      "evidence": [
+        "scripts/build_distributions.py",
+        "scripts/validate_claude_opencode_compatibility.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_gpt_builder_1_5_contract.py",
+        "scripts/validate_gpt_builder_1_5_migration.py",
+        "scripts/validate_openai_plugin_compatibility.py",
+        "scripts/validate_runtime_distribution_registry.py"
+      ]
+    }
+  ],
+  "warnings": [
+    "Unknown legacy capabilities were not migrated automatically: critical, important",
+    "Workspace/state was inferred without a structured workspace_file authority.",
+    "7 script candidate(s) were found but were not promoted to runtime tools automatically."
+  ],
+  "changes": {
+    "workspace_state": {
+      "contract_version": 1,
+      "workspace": {
+        "requirement": "optional",
+        "persistence": "preferred",
+        "portable": true,
+        "separate_from_assistant": true
+      },
+      "state": {
+        "requirement": "optional",
+        "persistence": "preferred",
+        "authority": "conversation",
+        "conversation_fallback": true
+      },
+      "runtime_preferences": {
+        "chat": "conversation_or_file",
+        "agent": "runtime_managed"
+      }
+    }
+  },
+  "opencode": {
+    "status": "reduced",
+    "reasons": [
+      "Potential runtime scripts require manual tool inventory."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Classify required runtime scripts into an explicit tool contract."
+    ]
+  },
+  "plugin": {
+    "status": "reduced",
+    "reasons": [
+      "Potential runtime scripts require manual tool inventory."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Classify scripts before treating them as Plugin runtime resources."
+    ]
+  },
+  "safe_copy": {
+    "source_type": "directory",
+    "source_unchanged": true,
+    "project_root": ".",
+    "destination": "/workspace/scratch/91d84d5b15ff/migrated"
+  },
+  "custom_gpt_retirement": {
+    "result": "changed",
+    "previously_enabled": true,
+    "legacy_configuration_preserved": true,
+    "automatic_plugin_conversion": false
+  },
+  "existing_project_assessment": {
+    "status": "review_required",
+    "project_contract_present": true,
+    "issues": [
+      "Legacy runtime.openai_plugin needs explicit mapping to runtime.plugin",
+      "No modern build_system.runtime_targets are declared",
+      "Previously enabled runtimes require independent parity review",
+      "Canonical instructions missing from expected modern source path"
+    ],
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/00-knowledge-index.md",
+        "knowledge/01-roll-och-avgransning.md",
+        "knowledge/02-malgrupper-och-nivaniva.md",
+        "knowledge/03-fragemodell.md",
+        "knowledge/04-leveransmallar.md",
+        "knowledge/05-mikrokontroller-guide.md",
+        "knowledge/06-komponentkatalog-mvp.md",
+        "knowledge/07-kopplingsregler-och-sakerhet.md",
+        "knowledge/08-kodstandard-arduino.md",
+        "knowledge/09-ritnings-och-kopplingsstandard.md",
+        "knowledge/10-dokumentationsstandard.md",
+        "knowledge/11-inkops-och-prisbedomning.md",
+        "knowledge/12-gpt-huvudinstruktion.md",
+        "knowledge/13-knowledge-filstruktur.md",
+        "knowledge/14-circuit-yaml-svg-generator.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build_distributions.py",
+        "scripts/validate_claude_opencode_compatibility.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_gpt_builder_1_5_contract.py",
+        "scripts/validate_gpt_builder_1_5_migration.py",
+        "scripts/validate_openai_plugin_compatibility.py",
+        "scripts/validate_runtime_distribution_registry.py"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "ready_for_modern_distribution_build": false,
+    "release_ready": false
+  },
+  "legacy_plugin_plan": {
+    "result": "review_required",
+    "plan": "reconstructed-canonical/plugin-migration-plan.json"
+  },
+  "apply": {
+    "result": "changed"
+  },
+  "engine_migration": {
+    "engine_required": "needs_review",
+    "engine_status": "review_required",
+    "engine_candidates": [
+      "scripts/validate_claude_opencode_compatibility.py",
+      "scripts/validate_gpt_builder_1_5_contract.py",
+      "scripts/validate_gpt_builder_1_5_migration.py",
+      "scripts/validate_openai_plugin_compatibility.py",
+      "scripts/validate_runtime_distribution_registry.py"
+    ],
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": false,
+    "engine_selftest_verified": false,
+    "plugin_repair_status": "legacy_plugin_requires_mapping",
+    "runtime_parity_status": "unverified",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false,
+    "required_actions": [
+      "Classify candidate Python scripts as Plugin runtime requirements, tests, or build-only tools.",
+      "If executable Plugin scripts are required, declare engine.resources and a real engine.selftest.",
+      "Rebuild Plugin using the current canonical distribution builder; inspect Skills and resources.",
+      "Validate all enabled distributions and test the Plugin in its actual host.",
+      "Install/verify the current canonical builder only after reviewing the copied project schema and preserving project-specific files."
+    ]
+  },
+  "generic_discovery": {
+    "schema_version": 1,
+    "status": "analysis_required",
+    "source_files": [
+      {
+        "path": ".github/workflows/build-distributions.yml",
+        "sha256": "21a3b4e124c14e12628b01b901e6bd1316d8b8dae515fc806ef4b7dec564aa81",
+        "size": 2354,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "81af12476b3951a39f94707873626822d32d9cba1efd1e57bacd1ec8cd2120b2",
+        "size": 25,
+        "candidate_roles": []
+      },
+      {
+        "path": "README.md",
+        "sha256": "c6f1c86b960d780ca8675845a725379a954ec39542489d50335d040f75d36821",
+        "size": 3193,
+        "candidate_roles": []
+      },
+      {
+        "path": "VERSION",
+        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "size": 6,
+        "candidate_roles": []
+      },
+      {
+        "path": "assistant/instructions.md",
+        "sha256": "30b6cbda241b3de1c013791562bcef1ebc14064ab2ea706717436c330b24c6d5",
+        "size": 5995,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "docs/claude-opencode-compatibility.md",
+        "sha256": "a9044fa508215bde4081add81bf71ddd5b4d437e23f855f848d01fbc879b80cb",
+        "size": 2721,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/gpt-builder-1.5-runtime-migration.md",
+        "sha256": "e179679884171fe70af1bb1d2389bca5039b0911bd110910bcd3a28f2f679cec",
+        "size": 1386,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/openai-plugin-compatibility.md",
+        "sha256": "016cd50322d5c668dcbc146e36d93cc61c01e96da89d15d5e4a59e10bf697e8f",
+        "size": 2552,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "gpt-builder/01-installationsguide-mvp.md",
+        "sha256": "54263eb2c973ac0cb4912e02c6ce3e5c4491366311a3e1527a852484f05109fe",
+        "size": 1883,
+        "candidate_roles": []
+      },
+      {
+        "path": "gpt-builder/02-uppladdningslista-knowledge.md",
+        "sha256": "a9e954d24f25e213c170e52d4fa47d6e9986d8c2b2eebf279553ccc0eaa0ab7a",
+        "size": 2122,
+        "candidate_roles": []
+      },
+      {
+        "path": "gpt-builder/03-capabilities-och-installningar.md",
+        "sha256": "62efb715a49600c583c69ee2f387ceb5fc9d42c115ea24b05673d2df5a068d6f",
+        "size": 1895,
+        "candidate_roles": []
+      },
+      {
+        "path": "gpt-builder/04-forsta-verifiering.md",
+        "sha256": "112821ba306d69f3b61dc666b6a862ee3f6c4a1c1a84d963f2419cae6c507f8c",
+        "size": 3889,
+        "candidate_roles": []
+      },
+      {
+        "path": "gpt-builder/README.md",
+        "sha256": "c5241b08d7f7ec02886e56e45475acf3b89a2d2825eb3bd0fba83d1417773d9f",
+        "size": 984,
+        "candidate_roles": []
+      },
+      {
+        "path": "gpt-builder-1.5-contract.yaml",
+        "sha256": "b1a81464d6a809592492c6ba128bc202f3db416492b4ba73c34d6a3fd6be1c4c",
+        "size": 3646,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "gpt-instructions/12-gpt-huvudinstruktion.md",
+        "sha256": "bff288b6a506d48e4185b484fbc0720fc1346ab5b6fe86d7159c2c5441bd3163",
+        "size": 9554,
+        "candidate_roles": []
+      },
+      {
+        "path": "gpt-project.yaml",
+        "sha256": "fc5cfa6fb05859fa5d94d5a0d24fe578ba27e92e998a060b9b97656cb43bd98a",
+        "size": 2287,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/00-knowledge-index.md",
+        "sha256": "8594e779a3a78762fa4ab48b0488ed9262f451f03736e1c4a025dbe4f85cc1e0",
+        "size": 4409,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/01-roll-och-avgransning.md",
+        "sha256": "eabd6988d71d1df6caa6e23704f3f7c0688f4bff95341d86bddb128ca8870ea9",
+        "size": 5121,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/02-malgrupper-och-nivaniva.md",
+        "sha256": "8c263884d4b1312544c2d5429d401026a5aa83a9c3e85153b49f92b0f1f99efd",
+        "size": 11447,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/03-fragemodell.md",
+        "sha256": "a9452faa4ba13a4fd300637a46e7e7a4e2000fa7ea5076ccebd11596875153ba",
+        "size": 9259,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/04-leveransmallar.md",
+        "sha256": "b0372e86dfcfe25ed98de97669c585f197f231189650e1ec07a52e070bc3d039",
+        "size": 12048,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/05-mikrokontroller-guide.md",
+        "sha256": "4d1b4ba9b90dcd9d10c48e4d50b879e5f5ff97f10800292dc1db1a89205e807f",
+        "size": 16173,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/06-komponentkatalog-mvp.md",
+        "sha256": "aab530ae8779e0cad7e19a43c00ff29d27efe36ae39f9bc1e57c5fbb12205211",
+        "size": 39168,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/07-kopplingsregler-och-sakerhet.md",
+        "sha256": "efcd6a56756aef2719da300a62b24c84bd2c32c6ab7d75bb10687227cf9f2358",
+        "size": 10969,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/08-kodstandard-arduino.md",
+        "sha256": "4406dbb3bd5f3a2f7a0c34e633a83a46a7f815e805e40c3eea499461ec714f44",
+        "size": 13918,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/09-ritnings-och-kopplingsstandard.md",
+        "sha256": "baf6bd58dc451f15260f76302f9889409fb3097cdcd9dde2deaaea922007fad6",
+        "size": 11366,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/10-dokumentationsstandard.md",
+        "sha256": "7830437f50850fc55b1c33553a711f65f01ffb148e93dc88469b9d1a56073b1c",
+        "size": 13808,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/11-inkops-och-prisbedomning.md",
+        "sha256": "e20480d5104e01d5708b20fd4f44e63c422b26078bfe777f32d3cd858016f76f",
+        "size": 12021,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/12-gpt-huvudinstruktion.md",
+        "sha256": "837de5cd8e301e32715eb12defb43bb42f1685baf9fc31f6f91bf7dd2cc7b19b",
+        "size": 4718,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/13-knowledge-filstruktur.md",
+        "sha256": "4f0b5849a3cddb9e6b0255032374aa9df8e00c6f11bec9005fd32f3b702fcfcb",
+        "size": 5087,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/14-circuit-yaml-svg-generator.md",
+        "sha256": "387012c9481b115f1d2af223de982dc56816b66368ab80a2ddd004bc1b4140cd",
+        "size": 15088,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "migration-status-1.5.yaml",
+        "sha256": "a111d16120a95e15d355ca25e7209541e13c41228da81ce5961a37cb0fff9aa3",
+        "size": 4627,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "portable/START-HERE.md",
+        "sha256": "cf51cfcea19ec0932cf5e5b088ff7594e982d8a7e5c296c46d45d031e24e5687",
+        "size": 1241,
+        "candidate_roles": []
+      },
+      {
+        "path": "reconstructed-canonical/plugin-migration-plan.json",
+        "sha256": "f9bdf94dd9d4801d5bd7e0dfcfcd6fcfc7138c39ca32403af372bc826e7f60ed",
+        "size": 1162,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "runtime-distribution-registry.yaml",
+        "sha256": "79174045bb186ada5a0e6b1cf3785008b342b9bbf7d0eb38d86b07fb1c2fc9ec",
+        "size": 1586,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_distributions.py",
+        "sha256": "97e82f31e33f0afd27ede6654f7666569fb6b2303bd37ab47e814311142afdec",
+        "size": 5403,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_claude_opencode_compatibility.py",
+        "sha256": "4836d2108cab452737f6b530758a713b63dc270992d69461ab9b9e5b43c15a53",
+        "size": 1901,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_distributions.py",
+        "sha256": "7a6027fe7ef8619e630a847a3db1970e05875fed7ff84ab54564cdbabe861d69",
+        "size": 4314,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_gpt_builder_1_5_contract.py",
+        "sha256": "ba24aed3884c0c624ff1468edc791e68687f475155fb1d8dbc855803f0dfa264",
+        "size": 3553,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_gpt_builder_1_5_migration.py",
+        "sha256": "9c4f8de5216f6cf52389db2961343c5ef16c5f188a83a4cc658e3684bf94e963",
+        "size": 3412,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_openai_plugin_compatibility.py",
+        "sha256": "5302dec6c84da5b8c478fcaeea7c12fedbf7c10cccec7e7343dae6f9542d02fc",
+        "size": 2223,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_runtime_distribution_registry.py",
+        "sha256": "02ceaeab2b260f391cb13c0d1bc4eb5a9e9da6cf67bcd5bd8761e2286a2d1f06",
+        "size": 1385,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      }
+    ],
+    "candidates": {
+      "instruction_candidate": [
+        "assistant/instructions.md"
+      ],
+      "knowledge_candidate": [
+        "docs/claude-opencode-compatibility.md",
+        "docs/gpt-builder-1.5-runtime-migration.md",
+        "docs/openai-plugin-compatibility.md",
+        "knowledge/00-knowledge-index.md",
+        "knowledge/01-roll-och-avgransning.md",
+        "knowledge/02-malgrupper-och-nivaniva.md",
+        "knowledge/03-fragemodell.md",
+        "knowledge/04-leveransmallar.md",
+        "knowledge/05-mikrokontroller-guide.md",
+        "knowledge/06-komponentkatalog-mvp.md",
+        "knowledge/07-kopplingsregler-och-sakerhet.md",
+        "knowledge/08-kodstandard-arduino.md",
+        "knowledge/09-ritnings-och-kopplingsstandard.md",
+        "knowledge/10-dokumentationsstandard.md",
+        "knowledge/11-inkops-och-prisbedomning.md",
+        "knowledge/12-gpt-huvudinstruktion.md",
+        "knowledge/13-knowledge-filstruktur.md",
+        "knowledge/14-circuit-yaml-svg-generator.md"
+      ],
+      "script_candidate": [
+        "scripts/build_distributions.py",
+        "scripts/validate_claude_opencode_compatibility.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_gpt_builder_1_5_contract.py",
+        "scripts/validate_gpt_builder_1_5_migration.py",
+        "scripts/validate_openai_plugin_compatibility.py",
+        "scripts/validate_runtime_distribution_registry.py"
+      ],
+      "configuration_candidate": [
+        ".github/workflows/build-distributions.yml",
+        "gpt-builder-1.5-contract.yaml",
+        "gpt-project.yaml",
+        "migration-status-1.5.yaml",
+        "reconstructed-canonical/plugin-migration-plan.json",
+        "runtime-distribution-registry.yaml"
+      ]
+    },
+    "analysis_contract": {
+      "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+      "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+      "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+      "output": "platform-neutral reviewed project model before runtime configuration"
+    },
+    "release_ready": false,
+    "runtime_activated": false
+  },
+  "project_hygiene": {
+    "status": "review_required",
+    "missing_documents": [
+      "PROJECT.md",
+      "STATUS.md",
+      "docs/development-plan.md"
+    ],
+    "possible_stale_versions": [],
+    "ci_references_to_reconcile": [],
+    "legacy_validator_candidates": [],
+    "broken_document_links": [],
+    "open_development_checklist_items": [],
+    "open_migration_checklists": [],
+    "unresolved_status_claims": [],
+    "files_deleted": [],
+    "documentation_modified": false,
+    "required_actions": [
+      "Update README, PROJECT, STATUS, development plan and migration checklist together.",
+      "Compare legacy validator behavior with canonical checks before deleting any file.",
+      "Reconcile CI identifiers and actual validation evidence; do not claim host parity from ZIP builds.",
+      "Verify no documentation points at removed paths before release."
+    ]
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "pending_or_blocked"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "pending_or_blocked"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "review_required"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "pending"
+    }
+  ],
+  "next_step": {
+    "id": "engine",
+    "title": "Bedöm och installera kanonisk byggmotor"
+  }
+}

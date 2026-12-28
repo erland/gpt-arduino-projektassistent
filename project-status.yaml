@@ -1,0 +1,14 @@
+project_id: arduino-projektassistent
+version: 1.1.0
+builder_version: 1.7.1
+delivery_workflow: github
+migration:
+  inventory: completed
+  project_model: completed
+  engine: completed
+  distributions: structurally_verified
+  documentation_hygiene: completed
+  final_verification: pending_host_acceptance_and_ci
+host_acceptance: pending
+release_ready: false
+next_step: review_pr_and_run_host_acceptance

@@ -1,0 +1,52 @@
+{
+  "source": {
+    "repository": "erland/gpt-arduino-projektassistent",
+    "tree": "41279b2980789cdf2181a5b43a41dae4e7a2bc56",
+    "version": "1.0.0",
+    "source_unchanged": true,
+    "blob_count": 41
+  },
+  "target_version": "1.1.0",
+  "builder_version": "1.7.1",
+  "engine_migration": {
+    "canonical_builder_selftest": "passed",
+    "canonical_builder_installed": true,
+    "project_engine_required": false,
+    "reason": "All original Python files are build or validation scripts; no runtime script resources."
+  },
+  "project_model": {
+    "canonical_instruction": "byte_identical",
+    "knowledge": "15/15 byte_identical",
+    "skill_count": 1,
+    "custom_gpt": "retired; configuration and original guides preserved",
+    "runtime_targets": "six candidate packages; new host activation pending acceptance"
+  },
+  "verification": {
+    "canonical_lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "canonical_distribution_validation": "pass",
+    "canonical_generated_delivery": "pass",
+    "arduino_domain_regression": "pass; six runtime projections, exact Knowledge and canonical instruction",
+    "native_host_acceptance": "not_run",
+    "ci": "not_run"
+  },
+  "project_hygiene": {
+    "historical_files": "docs/history/1.5/",
+    "source_domain_files_removed": 0,
+    "original_files_preserved_or_archived": 41,
+    "generated_draft_removed": true,
+    "documentation_updated": true
+  },
+  "migration_steps": {
+    "inventory": "completed",
+    "model": "completed",
+    "engine": "completed",
+    "distributions": "structurally_verified",
+    "hygiene": "completed",
+    "final_verification": "pending_host_acceptance_and_ci"
+  },
+  "release_ready": false,
+  "next_step": "review PR and execute native host acceptance scenarios"
+}

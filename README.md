@@ -1,89 +1,30 @@
 # Arduino-projektassistenten
 
-Repositoryt innehåller den aktuella källan för Custom GPT:n **Arduino-projektassistenten** samt byggstöd för både Custom GPT- och portabel Chat-distribution.
+Praktisk och pedagogisk GPT för säkra lågspänningsprojekt med Arduino, ESP32, NodeMCU/ESP8266 och kompatibla kort.
 
-## Aktuell GPT-konfiguration
+## Version och byggsystem
 
-Huvudinstruktionen för GPT Builder genereras från blocket **Färdig huvudinstruktion för GPT Builder** i:
+Projektversion **1.1.0**. Byggmotor: GPT Byggaren **1.7.1**, kanoniska originalskript installerade i `scripts/`. Ingen separat projektspecifik Engine behövs: Arduino-kod och circuit.yaml genereras som text, och bygg- och testskript är inte verktyg för assistenten.
 
-```text
-gpt-instructions/12-gpt-huvudinstruktion.md
-```
+Den kanoniska instruktionen finns i `assistant/instructions.md`. Alla 15 Knowledge-filer i `knowledge/` och den ursprungliga instruktionen i `gpt-instructions/` bevaras. En sammanhållen Skill används i båda Plugin-formaten, Claude Skills och OpenCode.
 
-Permanent Knowledge består av exakt 15 filer i `knowledge/`:
+## Bygg och verifiera
 
-```text
-00-knowledge-index.md
-01-roll-och-avgransning.md
-02-malgrupper-och-nivaniva.md
-03-fragemodell.md
-04-leveransmallar.md
-05-mikrokontroller-guide.md
-06-komponentkatalog-mvp.md
-07-kopplingsregler-och-sakerhet.md
-08-kodstandard-arduino.md
-09-ritnings-och-kopplingsstandard.md
-10-dokumentationsstandard.md
-11-inkops-och-prisbedomning.md
-12-gpt-huvudinstruktion.md
-13-knowledge-filstruktur.md
-14-circuit-yaml-svg-generator.md
-```
-
-Installationsstöd finns i `gpt-builder/`.
-
-## Distributioner
-
-Bygg lokalt med:
+Python 3.11+ med PyYAML och jsonschema:
 
 ```bash
-python3 scripts/build_distributions.py
-python3 scripts/validate_distributions.py
+python -m pip install -r requirements-build.txt
+python scripts/lint_gpt_project.py --project-root .
+python scripts/build_distributions.py --project-root . --version "$(cat VERSION)"
+python scripts/validate_distributions.py --project-root .
+python scripts/validate_generated_delivery.py --project-root . --require-current-targets --dist-dir dist --project-zip "dist/arduino-projektassistent-project-$(cat VERSION).zip" --version "$(cat VERSION)"
+python scripts/validate_arduino_regression.py --project-root . --version "$(cat VERSION)"
 ```
 
-Det skapar:
+Bygget skapar en komplett projekt-ZIP, sex runtime-ZIP (Chat, OpenAI Plugin, Claude Projects, Claude Skills, Claude Plugin, OpenCode), checksums och leveransmanifest i `dist/`. Custom GPT är historiskt stöd och byggs inte längre. För Chat, bifoga ZIP och följ START-HERE.md. Övriga paket har egna instruktioner eller Skill-manifest.
 
-```text
-dist/arduino-projektassistent-custom-gpt-vX.Y.Z.zip
-dist/arduino-projektassistent-chat-vX.Y.Z.zip
-```
+## Status och release
 
-Vanliga push-, pull request- och manuella byggen använder versionen i `VERSION`.
+Paketeringen verifieras deterministiskt; verklig funktionell värdmiljöacceptans är ännu inte utförd för de fem nya distributionsmålen (se `STATUS.md` och `docs/runtime-acceptance.md`). De är granskningskandidater, inte godkända installationer. GitHub Actions bygger på push/PR/manuell körning och använder release-taggen vid publicerad release; releaseuppladdning kräver dokumenterad acceptans.
 
-Vid en publicerad GitHub Release används release-taggen som versionskälla. En release med taggen `v1.1.0` bygger därför paket med version `1.1.0`, oberoende av fallback-värdet i `VERSION`.
-
-## Portabel Chat-version
-
-Den portabla ZIP-filen kan bifogas i en vanlig ChatGPT-konversation. Börja med att be ChatGPT läsa `START-HERE.md` och använda paketets instruktioner och Knowledge under konversationen.
-
-## Repositorystruktur
-
-```text
-.github/workflows/       GitHub Actions för build och release
-gpt-builder/             aktuell installationsguide för GPT Builder
-gpt-instructions/        kanonisk källa till GPT Builder-instruktionen
-knowledge/               permanent Knowledge
-portable/                startinstruktion för portabel Chat-version
-scripts/                 build och validering
-VERSION                  fallback-version för icke-releasebyggen
-```
-
-Historiska utvecklingssteg, designanteckningar och stegvisa testartefakter ligger inte längre kvar i arbetskopian; de bevaras av Git-historiken.
-
-## GPT Byggaren 1.5.0
-
-Migreringen är **7/7 komplett**. Canonical runtime-instruktion finns i `assistant/instructions.md`; legacy-källan i `gpt-instructions/12-gpt-huvudinstruktion.md` bevaras. Build, validering och aktivt distributionsset härleds från `runtime-distribution-registry.yaml`.
-
-Bevarat genom migreringen:
-- version `1.0.0`
-- 15/15 Knowledge-filer
-- säker lågspänningsinriktning
-- inget vanligt hobbybygge med nätspänning/230 V
-- inga externa laster direkt från GPIO
-- kontroll av spänning, ström, logiknivå och gemensam GND
-- kopplingstabell före eller tillsammans med kod
-- konsistens mellan pinout, koppling och kod
-- högst tre kompletterande frågor normalt
-- `circuit.yaml` enligt Circuit SVG Generator v1.1
-
-Aktiva runtimes är Chat och Custom GPT. Claude Projects, OpenCode och OpenAI Plugin är compatibility-bedömda kandidater men inte aktiva distributionsmål.
+Historiska byggskript, profiler, valideringar och status från 1.5 finns i `docs/history/1.5/`; de används inte i nuvarande CI. Ursprungliga Builder-guider och kompatibilitetsbedömningar bevaras för historik. Se `docs/development-plan.md` för återstående steg.
