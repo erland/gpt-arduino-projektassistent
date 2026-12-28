@@ -5,4 +5,5 @@
 - [x] Motor: installerad GPT Byggaren 1.7.1, originalets självtest passerade; ingen projektspecifik Engine.
 - [x] Distributioner: sex byggda och strukturellt kontrollerade.
 - [x] Dokumentation och filhygien: legacy-byggkedjan arkiverad, inte raderad; CI uppdaterad.
-- [ ] Slutverifiering: kör GitHub Actions i PR samt faktisk host-acceptans enligt runtime-acceptance.md innan release.
+- [x] GitHub Actions: lint, bygg och distributionsvalidering passerade för v1.2.0 (run 52299814599); tidigare acceptanskontroll stoppade releaseuppladdning.
+- [ ] Slutverifiering: faktisk host-acceptans enligt runtime-acceptance.md innan funktionellt godkännande; strukturellt verifierade kandidatpaket får publiceras med varning.

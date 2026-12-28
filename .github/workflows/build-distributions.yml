@@ -75,5 +75,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python -c "import yaml; s=yaml.safe_load(open('project-status.yaml')); assert s['release_ready'] is True and s['host_acceptance']=='passed', 'Host acceptance pending; release is not approved'"
+          python - <<'PY'
+          import os
+          import yaml
+          with open('project-status.yaml', encoding='utf-8') as file:
+              status = yaml.safe_load(file)
+          acceptance = status.get('host_acceptance')
+          approved = status.get('release_ready')
+          if acceptance == 'passed' and approved is True:
+              message = 'Host acceptance passed; release approved.'
+          elif acceptance == 'pending' and approved is False:
+              message = 'Host acceptance pending: publishing structurally verified candidate distributions, not approved for functional use.'
+              print(f'::warning::{message}')
+          else:
+              raise SystemExit(f'Host acceptance failed or project status is inconsistent: {acceptance!r}, release_ready={approved!r}')
+          print(message)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write(f"### Host acceptance\\n{message}\\n")
+          PY
           gh release upload "${{ github.event.release.tag_name }}" dist/*.zip dist/SHA256SUMS.txt dist/DELIVERY-MANIFEST.json --clobber

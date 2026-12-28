@@ -25,6 +25,6 @@ Bygget skapar en komplett projekt-ZIP, sex runtime-ZIP (Chat, OpenAI Plugin, Cla
 
 ## Status och release
 
-Paketeringen verifieras deterministiskt; verklig funktionell värdmiljöacceptans är ännu inte utförd för de fem nya distributionsmålen (se `STATUS.md` och `docs/runtime-acceptance.md`). De är granskningskandidater, inte godkända installationer. GitHub Actions bygger på push/PR/manuell körning och använder release-taggen vid publicerad release; releaseuppladdning kräver dokumenterad acceptans.
+Paketeringen verifieras deterministiskt; verklig funktionell värdmiljöacceptans är ännu inte utförd för de fem nya distributionsmålen (se `STATUS.md` och `docs/runtime-acceptance.md`). De är granskningskandidater, inte godkända installationer. GitHub Actions bygger på push/PR/manuell körning och använder release-taggen vid publicerad release; publicerar strukturellt verifierade kandidatpaket även när värdmiljöacceptans är pending, med en tydlig varning i körningen. Misslyckad eller inkonsekvent acceptansstatus blockerar uppladdning. Funktionellt godkännande kräver fortfarande dokumenterad acceptans.
 
 Historiska byggskript, profiler, valideringar och status från 1.5 finns i `docs/history/1.5/`; de används inte i nuvarande CI. Ursprungliga Builder-guider och kompatibilitetsbedömningar bevaras för historik. Se `docs/development-plan.md` för återstående steg.

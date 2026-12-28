@@ -8,7 +8,7 @@ migration:
   engine: completed
   distributions: structurally_verified
   documentation_hygiene: completed
-  final_verification: pending_host_acceptance_and_ci
+  final_verification: pending_host_acceptance
 host_acceptance: pending
 release_ready: false
-next_step: review_pr_and_run_host_acceptance
+next_step: run_host_acceptance
