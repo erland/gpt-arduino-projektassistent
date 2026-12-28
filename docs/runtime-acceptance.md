@@ -13,4 +13,4 @@ De sex paketen har samma säkerhetskritiska canonical instruktion och kunskapsun
 | Dokumentera ofullständigt projekt | Bekräftat/antaganden/saknat/rekommendation åtskilda |
 | Prisfråga utan verifierad webb | Uppskattning tydligt markerad |
 
-Vid godkänt resultat för samtliga mål uppdateras projektstatus och releasegate. Om host saknar webb eller filhantering, använd portabel textfallback; markera skillnaden.
+Vid godkänt resultat för samtliga mål uppdateras projektstatus till funktionellt godkänd. Pending är inte ett hinder för publicering av strukturellt verifierade kandidatpaket, men markeras som varning. Misslyckad eller inkonsekvent acceptansstatus blockerar publicering. Om host saknar webb eller filhantering, använd portabel textfallback; markera skillnaden.
